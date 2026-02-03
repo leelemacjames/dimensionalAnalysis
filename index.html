@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dimensional Analysis: Units as Constraints - IB Physics</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Georgia', 'Palatino', 'Times New Roman', serif;
+            line-height: 1.8;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            font-size: 3em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 300;
+            letter-spacing: 2px;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 20px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            font-size: 1.3em;
+            color: #7f8c8d;
+            margin-bottom: 50px;
+            font-style: italic;
+        }
+        
+        h2 {
+            font-size: 2.2em;
+            color: #34495e;
+            margin: 50px 0 25px 0;
+            font-weight: 400;
+            border-left: 5px solid #3498db;
+            padding-left: 20px;
+        }
+        
+        h3 {
+            font-size: 1.6em;
+            color: #2980b9;
+            margin: 35px 0 20px 0;
+            font-weight: 500;
+        }
+        
+        p {
+            margin: 20px 0;
+            font-size: 1.1em;
+            text-align: justify;
+        }
+        
+        .concept-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+        
+        .concept-box h3 {
+            color: white;
+            margin-top: 0;
+        }
+        
+        .highlight-box {
+            background: #ecf0f1;
+            border-left: 5px solid #e74c3c;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 5px;
+        }
+        
+        .example-box {
+            background: #e8f5e9;
+            border-left: 5px solid #27ae60;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 5px;
+        }
+        
+        .formula {
+            font-family: 'Courier New', monospace;
+            font-size: 1.4em;
+            text-align: center;
+            padding: 20px;
+            margin: 25px 0;
+            background: #34495e;
+            color: white;
+            border-radius: 8px;
+            line-height: 1.8;
+        }
+        
+        .formula-inline {
+            font-family: 'Courier New', monospace;
+            background: #ecf0f1;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        th, td {
+            padding: 18px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background: #3498db;
+            color: white;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+        
+        tr:hover {
+            background: #f5f5f5;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 30px 0;
+        }
+        
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-top: 4px solid #3498db;
+        }
+        
+        .card h4 {
+            color: #2980b9;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        ul, ol {
+            margin: 20px 0 20px 40px;
+        }
+        
+        li {
+            margin: 12px 0;
+            font-size: 1.05em;
+        }
+        
+        .dimension-badge {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+            margin: 0 5px;
+        }
+        
+        .energy-hub {
+            text-align: center;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin: 40px 0;
+            box-shadow: 0 15px 35px rgba(245, 87, 108, 0.4);
+        }
+        
+        .energy-hub h2 {
+            color: white;
+            border: none;
+            padding: 0;
+            margin-bottom: 25px;
+        }
+        
+        .connections {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+        
+        .connection {
+            background: rgba(255,255,255,0.2);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 10px;
+            min-width: 200px;
+        }
+        
+        .derivation {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 5px;
+        }
+        
+        .derivation h4 {
+            color: #856404;
+            margin-bottom: 15px;
+        }
+        
+        @media (max-width: 768px) {
+            .grid { grid-template-columns: 1fr; }
+            .container { padding: 30px 20px; }
+            h1 { font-size: 2em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Dimensional Analysis</h1>
+        <div class="subtitle">Units as Constraints: The Language Physics Must Speak</div>
+        
+        <div class="concept-box">
+            <h3>The Central Principle</h3>
+            <p>Every physical quantity has dimensions—combinations of Length (L), Mass (M), Time (T), and other base quantities. These dimensions act as <strong>inviolable constraints</strong>: equations must be dimensionally consistent, or they're physically meaningless. You cannot add meters to seconds, just as you cannot add apples to orchestras.</p>
+            <p>This constraint isn't a bookkeeping nuisance—it's a profound statement about the structure of reality. Dimensional analysis lets us <strong>derive relationships</strong>, estimate unknown quantities, and check equations without solving them.</p>
+        </div>
+        
+        <h2>The Seven SI Base Dimensions</h2>
+        
+        <table>
+            <tr>
+                <th>Dimension</th>
+                <th>Symbol</th>
+                <th>SI Unit</th>
+                <th>Modern Definition</th>
+            </tr>
+            <tr>
+                <td><strong>Length</strong></td>
+                <td class="formula-inline">L</td>
+                <td>meter (m)</td>
+                <td>Distance light travels in 1/299,792,458 second</td>
+            </tr>
+            <tr>
+                <td><strong>Mass</strong></td>
+                <td class="formula-inline">M</td>
+                <td>kilogram (kg)</td>
+                <td>Defined via Planck's constant h = 6.62607015×10⁻³⁴ J·s</td>
+            </tr>
+            <tr>
+                <td><strong>Time</strong></td>
+                <td class="formula-inline">T</td>
+                <td>second (s)</td>
+                <td>9,192,631,770 periods of Cs-133 hyperfine transition</td>
+            </tr>
+            <tr>
+                <td><strong>Temperature</strong></td>
+                <td class="formula-inline">Θ</td>
+                <td>kelvin (K)</td>
+                <td>Defined via Boltzmann constant k_B = 1.380649×10⁻²³ J/K</td>
+            </tr>
+            <tr>
+                <td><strong>Electric Current</strong></td>
+                <td class="formula-inline">I</td>
+                <td>ampere (A)</td>
+                <td>Defined via elementary charge e = 1.602176634×10⁻¹⁹ C</td>
+            </tr>
+            <tr>
+                <td><strong>Amount of Substance</strong></td>
+                <td class="formula-inline">N</td>
+                <td>mole (mol)</td>
+                <td>Exactly 6.02214076×10²³ entities (Avogadro's number)</td>
+            </tr>
+            <tr>
+                <td><strong>Luminous Intensity</strong></td>
+                <td class="formula-inline">J</td>
+                <td>candela (cd)</td>
+                <td>540 THz radiation with 683 lm/W efficacy</td>
+            </tr>
+        </table>
+        
+        <div class="highlight-box">
+            <h3>The 2019 SI Redefinition</h3>
+            <p>As of May 2019, all SI units are defined in terms of <strong>fundamental constants</strong> of nature (c, h, e, k_B, N_A). This makes the units invariant and universally reproducible—no longer dependent on physical artifacts like the old kilogram prototype in Sèvres, France.</p>
+        </div>
+        
+        <div class="energy-hub">
+            <h2>Energy: The Universal Connector</h2>
+            <p style="font-size: 1.2em;">Energy is the Rosetta Stone of physics—it translates between all fundamental dimensions</p>
+            
+            <div class="connections">
+                <div class="connection">
+                    <h4 style="margin: 0 0 10px 0; font-size: 1.1em;">Mass ↔ Energy</h4>
+                    <div class="formula" style="font-size: 1.1em; margin: 10px 0;">E = mc²</div>
+                    <p style="margin: 5px 0;">Relativity bridges mass and energy via the speed of light</p>
+                </div>
+                
+                <div class="connection">
+                    <h4 style="margin: 0 0 10px 0; font-size: 1.1em;">Temperature ↔ Energy</h4>
+                    <div class="formula" style="font-size: 1.1em; margin: 10px 0;">E = (3/2)k_B T</div>
+                    <p style="margin: 5px 0;">Kinetic theory connects temperature to average molecular kinetic energy</p>
+                </div>
+                
+                <div class="connection">
+                    <h4 style="margin: 0 0 10px 0; font-size: 1.1em;">Length ↔ Energy</h4>
+                    <div class="formula" style="font-size: 1.1em; margin: 10px 0;">E = hν = hc/λ</div>
+                    <p style="margin: 5px 0;">Quantum mechanics links wavelength to photon energy</p>
+                </div>
+                
+                <div class="connection">
+                    <h4 style="margin: 0 0 10px 0; font-size: 1.1em;">Time ↔ Energy</h4>
+                    <div class="formula" style="font-size: 1.1em; margin: 10px 0;">E = hν</div>
+                    <p style="margin: 5px 0;">Frequency (1/time) determines photon energy</p>
+                </div>
+            </div>
+        </div>
+        
+        <h2>Dimensional Consistency as Constraint</h2>
+        
+        <p>Consider Newton's second law: <span class="formula-inline">F = ma</span>. Let's verify dimensional consistency:</p>
+        
+        <div class="example-box">
+            <h3>Example: Checking F = ma</h3>
+            <p><strong>Left side:</strong> Force has dimensions <span class="formula-inline">[F] = M L T⁻²</span></p>
+            <p><strong>Right side:</strong> mass × acceleration = <span class="formula-inline">[m][a] = M × (L T⁻²) = M L T⁻²</span></p>
+            <div class="formula">✓ Dimensionally consistent</div>
+            <p>The equation <em>could</em> be physically correct. If dimensions didn't match, it would be <em>certainly</em> wrong.</p>
+        </div>
+        
+        <h3>Common Derived Dimensions</h3>
+        
+        <table>
+            <tr>
+                <th>Quantity</th>
+                <th>Dimensions</th>
+                <th>SI Unit</th>
+                <th>Derivation</th>
+            </tr>
+            <tr>
+                <td>Velocity</td>
+                <td class="formula-inline">L T⁻¹</td>
+                <td>m/s</td>
+                <td>distance / time</td>
+            </tr>
+            <tr>
+                <td>Acceleration</td>
+                <td class="formula-inline">L T⁻²</td>
+                <td>m/s²</td>
+                <td>velocity / time</td>
+            </tr>
+            <tr>
+                <td>Force</td>
+                <td class="formula-inline">M L T⁻²</td>
+                <td>N (newton)</td>
+                <td>mass × acceleration</td>
+            </tr>
+            <tr>
+                <td>Energy</td>
+                <td class="formula-inline">M L² T⁻²</td>
+                <td>J (joule)</td>
+                <td>force × distance</td>
+            </tr>
+            <tr>
+                <td>Power</td>
+                <td class="formula-inline">M L² T⁻³</td>
+                <td>W (watt)</td>
+                <td>energy / time</td>
+            </tr>
+            <tr>
+                <td>Pressure</td>
+                <td class="formula-inline">M L⁻¹ T⁻²</td>
+                <td>Pa (pascal)</td>
+                <td>force / area</td>
+            </tr>
+        </table>
+        
+        <h2>The Mass of the Universe: Order of Magnitude from Fundamental Constants</h2>
+        
+        <p>We can estimate the mass of the observable universe using only fundamental constants: <span class="formula-inline">G</span> (gravitational constant), <span class="formula-inline">c</span> (speed of light), and <span class="formula-inline">H₀</span> (Hubble constant).</p>
+        
+        <div class="derivation">
+            <h4>Dimensional Analysis Derivation</h4>
+            
+            <p><strong>Given constants:</strong></p>
+            <ul>
+                <li><span class="formula-inline">G</span> = 6.67 × 10⁻¹¹ m³ kg⁻¹ s⁻² — dimensions: <span class="dimension-badge">L³ M⁻¹ T⁻²</span></li>
+                <li><span class="formula-inline">c</span> = 3 × 10⁸ m/s — dimensions: <span class="dimension-badge">L T⁻¹</span></li>
+                <li><span class="formula-inline">H₀</span> = 70 km/s/Mpc ≈ 2.3 × 10⁻¹⁸ s⁻¹ — dimensions: <span class="dimension-badge">T⁻¹</span></li>
+            </ul>
+            
+            <p><strong>Goal:</strong> Find combination of G, c, H₀ with dimensions of mass <span class="dimension-badge">M</span></p>
+            
+            <p><strong>Ansatz:</strong> <span class="formula-inline">M ∝ G^a c^b H₀^c</span></p>
+            
+            <div class="formula">
+                [M] = [L³ M⁻¹ T⁻²]^a × [L T⁻¹]^b × [T⁻¹]^c<br>
+                M = L^(3a+b) M^(−a) T^(−2a−b−c)
+            </div>
+            
+            <p><strong>Matching exponents:</strong></p>
+            <ul>
+                <li>Mass: 1 = −a  →  <strong>a = −1</strong></li>
+                <li>Length: 0 = 3a + b  →  <strong>b = 3</strong></li>
+                <li>Time: 0 = −2a − b − c  →  <strong>c = −1</strong></li>
+            </ul>
+            
+            <div class="formula">
+                M_universe ∼ c³ / (G H₀)
+            </div>
+            
+            <p><strong>Numerical estimate:</strong></p>
+            <div class="formula">
+                M_universe ≈ (3×10⁸)³ / (6.67×10⁻¹¹ × 2.3×10⁻¹⁸)<br>
+                ≈ 2.7×10²⁴ / (1.5×10⁻²⁸)<br>
+                ≈ 1.8 × 10⁵² kg
+            </div>
+            
+            <p><strong>Comparison:</strong> Observational estimate ≈ 10⁵³ kg. Our dimensional analysis gets us to the <strong>correct order of magnitude</strong>!</p>
+        </div>
+        
+        <div class="highlight-box">
+            <h3>The Power of Dimensional Analysis</h3>
+            <p>Without solving any equations or invoking general relativity, we've estimated the mass of the universe to within a factor of ~10 using only:</p>
+            <ol>
+                <li>The dimensions of fundamental constants</li>
+                <li>The requirement that our answer have dimensions of mass</li>
+            </ol>
+            <p>This is the power of constraints. Dimensions severely restrict what's physically possible.</p>
+        </div>
+        
+        <h2>Homogeneity and the Origins of Fundamental Constants</h2>
+        
+        <p>Why do constants like G, c, h, k_B exist? They arise from the <strong>homogeneity of physical equations</strong>—the requirement that equations hold regardless of our choice of units.</p>
+        
+        <div class="grid">
+            <div class="card">
+                <h4>Speed of Light (c)</h4>
+                <p><strong>Origin:</strong> Maxwell's equations predict electromagnetic waves with speed</p>
+                <div class="formula" style="font-size: 1.1em;">c = 1/√(ε₀ μ₀)</div>
+                <p>where ε₀ (permittivity) and μ₀ (permeability) are properties of free space. <strong>c</strong> converts between space and time—it's the universe's exchange rate.</p>
+            </div>
+            
+            <div class="card">
+                <h4>Planck's Constant (h)</h4>
+                <p><strong>Origin:</strong> Quantum mechanics requires</p>
+                <div class="formula" style="font-size: 1.1em;">E = hν</div>
+                <p><strong>h</strong> converts between energy and frequency. It sets the scale at which quantum effects become important.</p>
+            </div>
+            
+            <div class="card">
+                <h4>Gravitational Constant (G)</h4>
+                <p><strong>Origin:</strong> Newton's law of gravitation</p>
+                <div class="formula" style="font-size: 1.1em;">F = G m₁m₂/r²</div>
+                <p><strong>G</strong> sets the strength of gravity. Its tiny value (10⁻¹¹) explains why gravity is the weakest force.</p>
+            </div>
+            
+            <div class="card">
+                <h4>Boltzmann Constant (k_B)</h4>
+                <p><strong>Origin:</strong> Statistical mechanics</p>
+                <div class="formula" style="font-size: 1.1em;">S = k_B ln(Ω)</div>
+                <p><strong>k_B</strong> converts between temperature (macroscopic) and energy (microscopic). It's the bridge from thermodynamics to statistical mechanics.</p>
+            </div>
+        </div>
+        
+        <h2>The Kilogram: From Artifact to Energy</h2>
+        
+        <div class="example-box">
+            <h3>The 2019 Redefinition</h3>
+            <p>Until 2019, the kilogram was defined by a physical cylinder (Le Grand K) in Sèvres, France. This was unsatisfying: the universe shouldn't depend on a piece of metal!</p>
+            
+            <p><strong>New definition:</strong> The kilogram is now defined by fixing Planck's constant:</p>
+            <div class="formula">h = 6.62607015 × 10⁻³⁴ J·s (exact)</div>
+            
+            <p><strong>How to realize it:</strong></p>
+            <ol>
+                <li>A photon with frequency ν has energy E = hν</li>
+                <li>By E = mc², this corresponds to mass m = hν/c²</li>
+                <li>Using a Kibble balance, we can measure m by balancing electromagnetic force (known via h and e) against gravitational force</li>
+            </ol>
+            
+            <p>The kilogram is now fundamentally an <strong>energy measurement</strong>, divided by c². Mass and energy are truly unified.</p>
+        </div>
+        
+        <h2>The Kelvin: From Triple Point to Statistical Mechanics</h2>
+        
+        <div class="example-box">
+            <h3>Temperature as Energy</h3>
+            <p>Old definition: 1 K = 1/273.16 of the triple point of water.</p>
+            <p>New definition: Fix Boltzmann's constant:</p>
+            <div class="formula">k_B = 1.380649 × 10⁻²³ J/K (exact)</div>
+            
+            <p><strong>Physical meaning:</strong></p>
+            <div class="formula">
+                Temperature = (average kinetic energy) / k_B<br>
+                <br>
+                KE_avg = (3/2) k_B T
+            </div>
+            
+            <p>At T = 1 K, molecules have average kinetic energy ≈ 2 × 10⁻²³ J. Temperature is just a convenient rescaling of energy!</p>
+        </div>
+        
+        <h2>Buckingham π Theorem</h2>
+        
+        <p>If a physical problem involves <span class="formula-inline">n</span> variables with <span class="formula-inline">k</span> independent dimensions, there are <span class="formula-inline">n − k</span> dimensionless groups that govern the physics.</p>
+        
+        <div class="derivation">
+            <h4>Example: Pendulum Period</h4>
+            <p>What determines the period T of a pendulum?</p>
+            <p><strong>Variables:</strong> T (period), L (length), m (mass), g (gravity)</p>
+            <p><strong>Dimensions:</strong> 4 variables, 3 dimensions (M, L, T) → 4 − 3 = 1 dimensionless group</p>
+            
+            <p><strong>Form:</strong> T^a L^b m^c g^d = dimensionless</p>
+            <div class="formula">
+                [T]^a [L]^b [M]^c [L T⁻²]^d = M^0 L^0 T^0<br>
+                <br>
+                M: c = 0<br>
+                L: b + d = 0  →  d = −b<br>
+                T: a − 2d = 0  →  a = 2d = −2b
+            </div>
+            
+            <p>Choosing b = 1:</p>
+            <div class="formula">
+                T² · L · g⁻¹ = dimensionless<br>
+                <br>
+                T ∝ √(L/g)
+            </div>
+            
+            <p><strong>Result:</strong> Pendulum period doesn't depend on mass! And T ∝ √L, which matches the exact formula T = 2π√(L/g).</p>
+        </div>
+        
+        <h2>Natural Units: When ℏ = c = G = k_B = 1</h2>
+        
+        <p>In <strong>Planck units</strong>, we set all fundamental constants to 1. This reveals the natural scales of the universe:</p>
+        
+        <table>
+            <tr>
+                <th>Quantity</th>
+                <th>Planck Unit</th>
+                <th>Value in SI</th>
+                <th>Significance</th>
+            </tr>
+            <tr>
+                <td>Planck length</td>
+                <td>l_P = √(ℏG/c³)</td>
+                <td>1.6 × 10⁻³⁵ m</td>
+                <td>Scale where quantum gravity dominates</td>
+            </tr>
+            <tr>
+                <td>Planck time</td>
+                <td>t_P = √(ℏG/c⁵)</td>
+                <td>5.4 × 10⁻⁴⁴ s</td>
+                <td>Shortest meaningful time interval</td>
+            </tr>
+            <tr>
+                <td>Planck mass</td>
+                <td>m_P = √(ℏc/G)</td>
+                <td>2.2 × 10⁻⁸ kg</td>
+                <td>Mass scale where quantum gravity matters</td>
+            </tr>
+            <tr>
+                <td>Planck temperature</td>
+                <td>T_P = √(ℏc⁵/Gk_B²)</td>
+                <td>1.4 × 10³² K</td>
+                <td>Temperature at Big Bang (~10⁻⁴³ s)</td>
+            </tr>
+        </table>
+        
+        <div class="highlight-box">
+            <h3>Why Planck Units Matter</h3>
+            <p>These aren't arbitrary. They represent the scales where:</p>
+            <ul>
+                <li>Quantum mechanics (ℏ)</li>
+                <li>Relativity (c)</li>
+                <li>Gravity (G)</li>
+            </ul>
+            <p>all become equally important. Below the Planck scale, our current theories break down—we need quantum gravity.</p>
+        </div>
+        
+        <h2>Summary: Units as the Grammar of Physics</h2>
+        
+        <div class="concept-box">
+            <h3>Key Insights</h3>
+            <ol style="margin-left: 20px;">
+                <li><strong>Dimensions constrain possibilities:</strong> Equations must be dimensionally consistent or they're physically meaningless.</li>
+                <li><strong>Energy unifies all base units:</strong> Through E = mc², E = hν, E = (3/2)k_B T, energy translates between mass, length, time, and temperature.</li>
+                <li><strong>Constants encode homogeneity:</strong> c, h, G, k_B emerge from requiring equations to work in any unit system.</li>
+                <li><strong>Dimensional analysis yields order-of-magnitude estimates:</strong> We can estimate the mass of the universe just from dimensions!</li>
+                <li><strong>SI units are now defined by constants:</strong> Mass, temperature, and other units are fundamentally energy measurements.</li>
+            </ol>
+        </div>
+        
+        <div class="highlight-box" style="border-left-color: #9b59b6; margin-top: 40px;">
+            <h3>The Deep Lesson</h3>
+            <p style="font-size: 1.15em;">Dimensional analysis isn't just a calculation trick—it's a window into the structure of physical law. The fact that we can estimate cosmic scales from tabletop constants (G, c, H₀) reveals a profound unity: the same laws govern atoms and galaxies. Units aren't arbitrary labels; they're the language the universe insists we speak.</p>
+        </div>
+    </div>
+</body>
+</html>
